@@ -1,0 +1,67 @@
+/* Reads a text file and counts lines, words, letters and the longest word. */
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LINE 1024
+
+static int lines, words, letters;
+static char longest[MAX_LINE];
+
+int count_letters(const char *word)
+{
+    int n = 0;
+    for (; *word; word++)
+        if (isalpha((unsigned char)*word))
+            n++;
+    return n;
+}
+
+void check_longest(const char *word)
+{
+    if (strlen(word) > strlen(longest))
+        strcpy(longest, word);
+}
+
+void process_word(const char *word)
+{
+    words++;
+    letters += count_letters(word);
+    check_longest(word);
+}
+
+void process_line(char *line)
+{
+    char *word;
+    lines++;
+    for (word = strtok(line, " \t\r\n"); word; word = strtok(NULL, " \t\r\n"))
+        process_word(word);
+}
+
+int process_file(const char *filename)
+{
+    char line[MAX_LINE];
+    FILE *f = fopen(filename, "r");
+    if (!f)
+        return 0;
+    while (fgets(line, sizeof line, f))
+        process_line(line);
+    fclose(f);
+    return 1;
+}
+
+void print_results(void)
+{
+    printf("lines   %d\nwords   %d\nletters %d\nlongest %s\n",
+           lines, words, letters, longest);
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 2 || !process_file(argv[1])) {
+        fprintf(stderr, "usage: text_stats text.txt\n");
+        return 1;
+    }
+    print_results();
+    return 0;
+}

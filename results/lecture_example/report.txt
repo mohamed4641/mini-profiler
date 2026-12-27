@@ -1,0 +1,34 @@
+FUNCTION SUMMARY (slowest first, by exclusive time)
+Function                     Calls   Inclusive(s)   Exclusive(s)   Excl. %
+cube                             3       6.000591       6.000591      75.0
+square                           2       2.000332       2.000332      25.0
+f1                               1       2.000296       0.000042       0.0
+main                             1       8.000998       0.000019       0.0
+f2                               1       3.000271       0.000013       0.0
+
+WHO CALLED WHOM
+Caller                  Callee                       Calls
+main                    f1                               1
+f1                      cube                             1
+main                    f2                               1
+f2                      square                           1
+f2                      cube                             1
+main                    cube                             1
+main                    square                           1
+
+CALL TREE (calls, inclusive time, share of the run)
+main                                                1     8.000998   100.0%
+    f1                                              1     2.000296    25.0%
+        cube                                        1     2.000254    25.0%
+    f2                                              1     3.000271    37.5%
+        square                                      1     1.000138    12.5%
+        cube                                        1     2.000119    25.0%
+    cube                                            1     2.000218    25.0%
+    square                                          1     1.000194    12.5%
+
+HOT PATH
+main -> f2 -> cube   (2.000119 s, 25.0% of the run)
+Function to optimize first: cube (75.0% of the run is spent inside it)
+
+CHECK
+OK: event log (16 events) and path profiles give identical results.

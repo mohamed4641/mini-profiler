@@ -1,0 +1,5 @@
+count  120
+min    45
+max    9955
+mean   4857.49
+median 5001.0

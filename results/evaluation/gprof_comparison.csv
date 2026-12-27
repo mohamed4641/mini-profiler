@@ -1,0 +1,12 @@
+function,our_calls,gprof_calls,result
+main,1,-,not counted by gprof
+read_numbers,1,1,same
+copy_numbers,2,2,same
+bubble_sort,1,1,same
+bubble_pass,109,109,same
+swap,3557,3557,same
+shell_sort,1,1,same
+gap_pass,6,6,same
+print_statistics,1,1,same
+median,1,1,same
+mean,1,1,same

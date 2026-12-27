@@ -1,0 +1,17 @@
+#        Time(s)  Event  Function                 Caller
+     0.000000484  Start  main                     -
+     0.000000585  Start  f1                       main
+     0.000000656  Start  cube                     f1
+     2.000254616  End    cube                     f1
+     2.000296785  End    f1                       main
+     2.000298037  Start  f2                       main
+     2.000298198  Start  square                   f2
+     3.000436195  End    square                   f2
+     3.000444380  Start  cube                     f2
+     5.000563784  End    cube                     f2
+     5.000568577  End    f2                       main
+     5.000571353  Start  cube                     main
+     7.000789093  End    cube                     main
+     7.000798146  Start  square                   main
+     8.000992371  End    square                   main
+     8.000998376  End    main                     -

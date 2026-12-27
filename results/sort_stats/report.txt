@@ -1,0 +1,46 @@
+FUNCTION SUMMARY (slowest first, by exclusive time)
+Function                     Calls   Inclusive(s)   Exclusive(s)   Excl. %
+bubble_pass                    109       0.000304       0.000175      49.5
+swap                          3557       0.000129       0.000129      36.6
+read_numbers                     1       0.000028       0.000028       7.9
+print_statistics                 1       0.000008       0.000008       2.3
+gap_pass                         6       0.000006       0.000006       1.7
+bubble_sort                      1       0.000308       0.000004       1.1
+copy_numbers                     2       0.000002       0.000002       0.5
+main                             1       0.000353       0.000001       0.3
+shell_sort                       1       0.000006       0.000000       0.1
+mean                             1       0.000000       0.000000       0.0
+median                           1       0.000000       0.000000       0.0
+
+WHO CALLED WHOM
+Caller                  Callee                       Calls
+main                    read_numbers                     1
+main                    copy_numbers                     2
+main                    bubble_sort                      1
+bubble_sort             bubble_pass                    109
+bubble_pass             swap                          3557
+main                    shell_sort                       1
+shell_sort              gap_pass                         6
+main                    print_statistics                 1
+print_statistics        median                           1
+print_statistics        mean                             1
+
+CALL TREE (calls, inclusive time, share of the run)
+main                                                1     0.000353   100.0%
+    read_numbers                                    1     0.000028     7.9%
+    copy_numbers                                    2     0.000002     0.5%
+    bubble_sort                                     1     0.000308    87.2%
+        bubble_pass                               109     0.000304    86.1%
+            swap                                 3557     0.000129    36.6%
+    shell_sort                                      1     0.000006     1.8%
+        gap_pass                                    6     0.000006     1.7%
+    print_statistics                                1     0.000008     2.4%
+        median                                      1     0.000000     0.0%
+        mean                                        1     0.000000     0.0%
+
+HOT PATH
+main -> bubble_sort -> bubble_pass   (0.000304 s, 86.1% of the run)
+Function to optimize first: bubble_pass (49.5% of the run is spent inside it)
+
+CHECK
+OK: event log (7362 events) and path profiles give identical results.

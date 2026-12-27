@@ -1,0 +1,12 @@
+#    Calls     Inclusive(s)     Exclusive(s)  Path
+         1      0.000353262      0.000000937  main
+         1      0.000027935      0.000027935  main -> read_numbers
+         2      0.000001690      0.000001690  main -> copy_numbers
+         1      0.000308033      0.000003923  main -> bubble_sort
+       109      0.000304110      0.000174859  main -> bubble_sort -> bubble_pass
+      3557      0.000129251      0.000129251  main -> bubble_sort -> bubble_pass -> swap
+         1      0.000006316      0.000000328  main -> shell_sort
+         6      0.000005988      0.000005988  main -> shell_sort -> gap_pass
+         1      0.000008351      0.000008163  main -> print_statistics
+         1      0.000000036      0.000000036  main -> print_statistics -> median
+         1      0.000000152      0.000000152  main -> print_statistics -> mean

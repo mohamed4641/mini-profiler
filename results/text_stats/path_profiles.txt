@@ -1,0 +1,8 @@
+#    Calls     Inclusive(s)     Exclusive(s)  Path
+         1      0.000146413      0.000000715  main
+         1      0.000138651      0.000020638  main -> process_file
+        40      0.000118013      0.000031095  main -> process_file -> process_line
+       310      0.000086918      0.000047701  main -> process_file -> process_line -> process_word
+       310      0.000023677      0.000023677  main -> process_file -> process_line -> process_word -> count_letters
+       310      0.000015540      0.000015540  main -> process_file -> process_line -> process_word -> check_longest
+         1      0.000007047      0.000007047  main -> print_results

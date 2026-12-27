@@ -1,0 +1,34 @@
+FUNCTION SUMMARY (slowest first, by exclusive time)
+Function                     Calls   Inclusive(s)   Exclusive(s)   Excl. %
+process_word                   310       0.000087       0.000048      32.6
+process_line                    40       0.000118       0.000031      21.2
+count_letters                  310       0.000024       0.000024      16.2
+process_file                     1       0.000139       0.000021      14.1
+check_longest                  310       0.000016       0.000016      10.6
+print_results                    1       0.000007       0.000007       4.8
+main                             1       0.000146       0.000001       0.5
+
+WHO CALLED WHOM
+Caller                  Callee                       Calls
+main                    process_file                     1
+process_file            process_line                    40
+process_line            process_word                   310
+process_word            count_letters                  310
+process_word            check_longest                  310
+main                    print_results                    1
+
+CALL TREE (calls, inclusive time, share of the run)
+main                                                1     0.000146   100.0%
+    process_file                                    1     0.000139    94.7%
+        process_line                               40     0.000118    80.6%
+            process_word                          310     0.000087    59.4%
+                count_letters                     310     0.000024    16.2%
+                check_longest                     310     0.000016    10.6%
+    print_results                                   1     0.000007     4.8%
+
+HOT PATH
+main -> process_file -> process_line -> process_word   (0.000087 s, 59.4% of the run)
+Function to optimize first: process_word (32.6% of the run is spent inside it)
+
+CHECK
+OK: event log (1946 events) and path profiles give identical results.
